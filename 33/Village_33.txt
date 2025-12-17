@@ -1,0 +1,2064 @@
+#include <iostream>
+#include<windows.h>
+#include<stdio.h>
+#include<GL/glut.h>
+#include<math.h>
+#define pi 3.142857
+#include<iostream>
+using namespace std;
+
+float p = -10;
+float m = -5;
+float mm = -5;
+float nn = -40;
+float rr = -60;
+
+int i= -700;
+float j= -250;
+float k= -100;
+
+void myInit ()
+{
+    glClearColor(0.0,0.0,0.0,0.0);
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    glOrtho(0, 700, 0, 800, -10.0, 10.0);
+}
+
+//float a = 690.0, b=695.0, c=685.0, d=700.0, e=692.5, v=699.0,h=686.0;
+//int cc=0;
+
+void circle(GLfloat rx,GLfloat ry,GLfloat cx,GLfloat cy)///radius_x,radius_y,centre_position_x,centre_position_y///
+{
+    glBegin(GL_TRIANGLE_FAN);
+    glVertex2f(cx,cy);
+    for(int i=0; i<=360; i++)
+    {
+        float angle = 3.1416f * i/180;
+        float x = rx * cosf(angle);
+        float y = ry * sinf(angle);
+        glVertex2f((x+cx),(y+cy));
+    }
+    glEnd();
+}
+
+void houseTree()
+{
+    glColor3ub(139, 146, 22);
+    circle(8,22,0,350);
+    glColor3ub(139, 146, 22);
+    circle(8,22,10,370);
+    glColor3ub(139, 146, 22);
+    circle(8,22,13,340);
+    glColor3ub(139, 146, 22);
+    circle(7,25,22,350);
+    glColor3ub(139, 146, 22);
+    circle(8,22,30,350);
+    glColor3ub(139, 146, 22);
+    circle(10,40,0,350);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,30,495);
+    glColor3ub(139, 146, 22);
+    circle(8,15,30,493);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,45,485);
+    glColor3ub(139, 146, 22);
+    circle(9,22,45,480);
+    glColor3ub(139, 146, 22);
+    circle(8,15,45,475);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,55,435);
+    glColor3ub(139, 146, 22);
+    circle(9,32,50,455);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,59,425);
+    glColor3ub(139, 146, 22);
+    circle(9,22,56,455);
+    glColor3ub(139, 146, 22);
+    circle(9,22,63,395);
+    glColor3ub(139, 146, 22);
+    circle(9,22,50,380);
+    glColor3ub(139, 146, 22);
+    circle(9,22,58,365);
+    glColor3ub(139, 146, 22);
+    circle(9,22,49,350);
+    glColor3ub(139, 146, 22);
+    circle(9,22,38,340);
+////
+    glColor3ub(0, 77, 26);
+    circle(10,20,55,390);
+    glColor3ub(139, 146, 22);
+    circle(9.5,19,55,390);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,55,405);
+    glColor3ub(139, 146, 22);
+    circle(9.5,20,55,405);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,50,418);
+    glColor3ub(139, 146, 22);
+    circle(9.5,20,50,418);
+
+    glColor3ub(139, 146, 22);
+    circle(10,20,27,330);
+
+    glColor3ub(139, 146, 22);
+    circle(35,70,20,400);
+    glColor3ub(139, 146, 22);
+    circle(15,30,30,455);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,42,425);
+    glColor3ub(139, 146, 22);
+    circle(9.5,20,42,424);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,30,425);
+    glColor3ub(139, 146, 22);
+    circle(10,20,30,424);
+
+    glColor3ub(0, 77, 26);
+    circle(10,18,42,463);
+    glColor3ub(139, 146, 22);
+    circle(10,18,42,462);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,30,380);
+    glColor3ub(139, 146, 22);
+    circle(10,20,30,379);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,20,380);
+    glColor3ub(139, 146, 22);
+    circle(10,20,20,379);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,40,355);
+    glColor3ub(139, 146, 22);
+    circle(10,20,40,356);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,20,480);
+    glColor3ub(0, 77, 26);
+    circle(9,21,20,470);
+    glColor3ub(139, 146, 22);
+    circle(9,21,20,469);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,10,455);
+    glColor3ub(0, 77, 26);
+    circle(9,20,10,445);
+    glColor3ub(139, 146, 22);
+    circle(9,20,10.5,444);
+
+    glColor3ub(139, 146, 22);
+    circle(8,22,20,350);
+    glColor3ub(139, 146, 22);
+    circle(8,22,30,370);
+    glColor3ub(139, 146, 22);
+    circle(8,22,33,340);
+    glColor3ub(139, 146, 22);
+    circle(7,25,42,350);
+    glColor3ub(139, 146, 22);
+    circle(8,22,50,350);
+    glColor3ub(139, 146, 22);
+    circle(10,40,20,350);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,50,495);
+    glColor3ub(139, 146, 22);
+    circle(8,15,50,493);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,65,485);
+    glColor3ub(139, 146, 22);
+    circle(9,22,65,480);
+    glColor3ub(139, 146, 22);
+    circle(8,15,65,475);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,75,435);
+    glColor3ub(139, 146, 22);
+    circle(9,32,70,455);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,79,425);
+    glColor3ub(139, 146, 22);
+    circle(9,22,76,455);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,83,395);
+    glColor3ub(139, 146, 22);
+    circle(9,22,70,380);
+   ///
+    glColor3ub(0, 77, 26);
+    circle(10,20,75,390);
+    glColor3ub(139, 146, 22);
+    circle(9.5,19,75,390);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,75,405);
+    glColor3ub(139, 146, 22);
+    circle(9.5,20,75,405);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,70,418);
+    glColor3ub(139, 146, 22);
+    circle(9.5,20,70,418);
+
+    glColor3ub(139, 146, 22);
+    circle(10,20,47,330);
+
+    glColor3ub(139, 146, 22);
+    circle(35,70,40,400);
+    glColor3ub(139, 146, 22);
+    circle(15,30,50,455);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,62,425);
+    glColor3ub(139, 146, 22);
+    circle(9.5,20,62,424);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,50,425);
+    glColor3ub(139, 146, 22);
+    circle(10,20,50,424);
+
+    glColor3ub(0, 77, 26);
+    circle(10,18,62,463);
+    glColor3ub(139, 146, 22);
+    circle(10,18,62,462);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,50,380);
+    glColor3ub(139, 146, 22);
+    circle(10,20,50,379);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,40,380);
+    glColor3ub(139, 146, 22);
+    circle(10,20,40,379);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,60,355);
+    glColor3ub(139, 146, 22);
+    circle(10,20,60,356);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,40,480);
+    glColor3ub(0, 77, 26);
+    circle(9,21,40,470);
+    glColor3ub(139, 146, 22);
+    circle(9,21,40,469);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,30,455);
+    glColor3ub(0, 77, 26);
+    circle(9,20,30,445);
+    glColor3ub(139, 146, 22);
+    circle(9,20,30.5,444);
+
+    glColor3ub(139, 146, 22);
+    circle(8,22,40,350);
+    glColor3ub(139, 146, 22);
+    circle(8,22,50,370);
+    glColor3ub(139, 146, 22);
+    circle(8,22,53,340);
+    glColor3ub(139, 146, 22);
+    circle(7,25,62,350);
+    glColor3ub(139, 146, 22);
+    circle(8,22,70,350);
+    glColor3ub(139, 146, 22);
+    circle(10,40,40,350);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,70,495);
+    glColor3ub(139, 146, 22);
+    circle(8,15,70,493);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,85,485);
+    glColor3ub(139, 146, 22);
+    circle(9,22,85,480);
+    glColor3ub(139, 146, 22);
+    circle(8,15,85,475);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,95,435);
+    glColor3ub(139, 146, 22);
+    circle(9,32,90,455);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,99,425);
+    glColor3ub(139, 146, 22);
+    circle(9,22,96,455);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,103,395);
+    glColor3ub(139, 146, 22);
+    circle(9,22,90,380);
+   /* glColor3ub(139, 146, 22);
+    circle(9,22,78,365);
+    glColor3ub(139, 146, 22);
+    circle(9,22,69,350);
+    glColor3ub(139, 146, 22);
+    circle(9,22,58,340);
+
+*/
+///
+    glColor3ub(0, 77, 26);
+    circle(10,20,95,390);
+    glColor3ub(139, 146, 22);
+    circle(9.5,19,95,390);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,95,405);
+    glColor3ub(139, 146, 22);
+    circle(9.5,20,95,405);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,90,418);
+    glColor3ub(139, 146, 22);
+    circle(9.5,20,90,418);
+
+    glColor3ub(139, 146, 22);
+    circle(10,20,67,330);
+
+    glColor3ub(139, 146, 22);
+    circle(35,70,60,400);
+    glColor3ub(139, 146, 22);
+    circle(15,30,70,455);
+
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,82,425);
+    glColor3ub(139, 146, 22);
+    circle(9.5,20,82,424);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,70,425);
+    glColor3ub(139, 146, 22);
+    circle(10,20,70,424);
+
+    glColor3ub(0, 77, 26);
+    circle(10,18,82,463);
+    glColor3ub(139, 146, 22);
+    circle(10,18,82,462);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,70,380);
+    glColor3ub(139, 146, 22);
+    circle(10,20,70,379);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,60,380);
+    glColor3ub(139, 146, 22);
+    circle(10,20,60,379);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,80,355);
+    glColor3ub(139, 146, 22);
+    circle(10,20,80,356);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,60,480);
+    glColor3ub(0, 77, 26);
+    circle(9,21,60,470);
+    glColor3ub(139, 146, 22);
+    circle(9,21,60,469);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,50,455);
+    glColor3ub(0, 77, 26);
+    circle(9,20,50,445);
+    glColor3ub(139, 146, 22);
+    circle(9,20,50.5,444);
+
+    glColor3ub(139, 146, 22);
+    circle(8,22,60,350);
+    glColor3ub(139, 146, 22);
+    circle(8,22,70,370);
+    glColor3ub(139, 146, 22);
+    circle(8,22,73,340);
+    glColor3ub(139, 146, 22);
+    circle(7,25,72,350);
+    glColor3ub(139, 146, 22);
+    circle(8,22,70,350);
+    glColor3ub(139, 146, 22);
+    circle(10,40,70,350);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,90,495);
+    glColor3ub(139, 146, 22);
+    circle(8,15,90,493);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,105,485);
+    glColor3ub(139, 146, 22);
+    circle(9,22,105,480);
+    glColor3ub(139, 146, 22);
+    circle(8,15,105,475);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,105,435);
+    glColor3ub(139, 146, 22);
+    circle(9,32,105,455);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,119,425);
+    glColor3ub(139, 146, 22);
+    circle(9,22,116,455);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,123,395);
+    glColor3ub(139, 146, 22);
+    circle(9,22,110,380);
+   /* glColor3ub(139, 146, 22);
+    circle(9,22,78,365);
+    glColor3ub(139, 146, 22);
+    circle(9,22,69,350);
+    glColor3ub(139, 146, 22);
+    circle(9,22,58,340);
+*/
+///
+    glColor3ub(0, 77, 26);
+    circle(10,20,115,390);
+    glColor3ub(139, 146, 22);
+    circle(9.5,19,115,390);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,115,405);
+    glColor3ub(139, 146, 22);
+    circle(9.5,20,115,405);
+
+    glColor3ub(0, 97, 26);
+    circle(10,20,90,418);
+    glColor3ub(139, 146, 22);
+    circle(9.5,20,110,418);
+
+    glColor3ub(139, 146, 22);
+    circle(10,20,87,330);
+
+    glColor3ub(139, 146, 22);
+    circle(35,70,80,400);
+    glColor3ub(139, 146, 22);
+    circle(15,30,90,455);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,102,425);
+    glColor3ub(139, 146, 22);
+    circle(9.5,20,102,424);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,90,425);
+    glColor3ub(139, 146, 22);
+    circle(10,20,90,424);
+
+    glColor3ub(0, 77, 26);
+    circle(10,18,102,463);
+    glColor3ub(139, 146, 22);
+    circle(10,18,102,462);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,90,380);
+    glColor3ub(139, 146, 22);
+    circle(10,20,90,379);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,80,380);
+    glColor3ub(139, 146, 22);
+    circle(10,20,80,379);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,100,355);
+    glColor3ub(139, 146, 22);
+    circle(10,20,100,356);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,80,480);
+    glColor3ub(0, 77, 26);
+    circle(9,21,80,470);
+    glColor3ub(139, 146, 22);
+    circle(9,21,80,469);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,70,455);
+    glColor3ub(0, 77, 26);
+    circle(9,20,70,445);
+    glColor3ub(139, 146, 22);
+    circle(9,20,70.5,444);
+
+    glColor3ub(139, 146, 22);
+    circle(8,22,80,350);
+    glColor3ub(139, 146, 22);
+    circle(8,22,90,370);
+    glColor3ub(139, 146, 22);
+    circle(8,22,93,340);
+    glColor3ub(139, 146, 22);
+    circle(7,25,92,350);
+    glColor3ub(139, 146, 22);
+    circle(8,22,90,350);
+    glColor3ub(139, 146, 22);
+    circle(10,40,90,350);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,110,495);
+    glColor3ub(139, 146, 22);
+    circle(8,15,110,493);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,125,485);
+    glColor3ub(139, 146, 22);
+    circle(9,22,125,480);
+    glColor3ub(139, 146, 22);
+    circle(8,15,125,475);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,125,435);
+    glColor3ub(139, 146, 22);
+    circle(9,32,125,455);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,139,425);
+    glColor3ub(139, 146, 22);
+    circle(9,22,136,455);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,143,395);
+    glColor3ub(159, 146, 22);
+    circle(9,22,130,380);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,135,390);
+    glColor3ub(139, 146, 22);
+    circle(9.5,19,135,390);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,135,405);
+    glColor3ub(139, 146, 22);
+    circle(9.5,20,135,405);
+
+    glColor3ub(0, 97, 26);
+    circle(10,20,110,418);
+    glColor3ub(139, 146, 22);
+    circle(9.5,20,130,418);
+
+    glColor3ub(139, 146, 22);
+    circle(10,20,107,330);
+
+    glColor3ub(139, 146, 22);
+    circle(35,70,100,400);
+    glColor3ub(139, 146, 22);
+    circle(15,30,110,455);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,122,425);
+    glColor3ub(139, 146, 22);
+    circle(9.5,20,122,424);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,110,425);
+    glColor3ub(139, 146, 22);
+    circle(10,20,110,424);
+
+    glColor3ub(0, 77, 26);
+    circle(10,18,122,463);
+    glColor3ub(139, 146, 22);
+    circle(10,18,122,462);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,110,380);
+    glColor3ub(139, 146, 22);
+    circle(10,20,110,379);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,100,380);
+    glColor3ub(139, 146, 22);
+    circle(10,20,100,379);
+
+    glColor3ub(0, 77, 26);
+    circle(10,20,120,355);
+    glColor3ub(139, 146, 22);
+    circle(10,20,120,356);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,100,480);
+    glColor3ub(0, 77, 26);
+    circle(9,21,100,470);
+    glColor3ub(139, 146, 22);
+    circle(9,21,100,469);
+
+    glColor3ub(139, 146, 22);
+    circle(9,22,90,455);
+    glColor3ub(0, 77, 26);
+    circle(9,20,90,445);
+    glColor3ub(139, 146, 22);
+    circle(9,20,90.5,444);
+
+    ///390 /// tree main wood
+    glBegin(GL_POLYGON);
+    glColor3ub(75,35,5);
+   glVertex2f(40,360);
+   glVertex2f(50,360);
+   glVertex2f(50,260);
+   glVertex2f(40,260);
+    glEnd();
+
+    glBegin(GL_TRIANGLE_FAN);
+    glColor3ub(75,35,5);
+    glVertex2f(40,350);
+    glVertex2f(49.5,350);
+    glVertex2f(48.5,360);
+    glVertex2f(43.5,390);
+    glEnd();
+
+    glBegin(GL_TRIANGLE_FAN);
+    glColor3ub(75,35,5);
+    glVertex2f(40,350);
+    glVertex2f(47.5,350);
+    glVertex2f(45.5,360);
+    glVertex2f(33.5,400);
+    glEnd();
+
+    glBegin(GL_TRIANGLE_FAN);
+    glColor3ub(75,35,5);
+    glVertex2f(39,350);
+    glVertex2f(49.5,350);
+    glVertex2f(50.5,370);
+    glVertex2f(56.5,420);
+    glEnd();
+}
+
+void secondHouse()
+{
+    glBegin(GL_POLYGON);
+    glColor3ub(255,255,0);
+    glVertex2f(171,390);
+    glEnd();
+}
+
+void house()
+{
+    /// house     ///
+/// sheed ///
+    glBegin(GL_POLYGON);
+    glColor3ub(47,33,5);
+   glVertex2f(188,335);
+   glVertex2f(171,390);
+   glVertex2f(104,390);
+   glVertex2f(121,335);
+    glEnd();
+
+/// side sheed ///
+    glBegin(GL_POLYGON);
+    glColor3ub(57, 49, 34);
+   glVertex2f(104,393);
+   glVertex2f(80,335);
+   glVertex2f(85,335);
+   glVertex2f(104,393);
+    glEnd();
+
+/// left side wall ///
+    glBegin(GL_POLYGON);
+    glColor3ub(96,70,15);
+   glVertex2f(104,393);
+   glVertex2f(85,335);
+   glVertex2f(85,275);
+   glVertex2f(121,275);
+   glVertex2f(121,335);
+    glEnd();
+
+/// right side wall ///
+    glBegin(GL_POLYGON);
+    glColor3ub(96,70,15);
+   glVertex2f(121,335);
+   glVertex2f(121,275);
+   glVertex2f(183,275);
+   glVertex2f(183,335);
+    glEnd();
+
+    ///  down design of house ///
+    glBegin(GL_POLYGON);
+    glColor3ub(255,255,0);
+    glVertex2f(82,270);
+    glVertex2f(85,275);
+    glVertex2f(121,275);
+    glVertex2f(121,270);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glColor3ub(255,255,0);
+   glVertex2f(121,275);
+   glVertex2f(121,270);
+   glVertex2f(186,270);
+   glVertex2f(183,275);
+    glEnd();
+
+/// left side wall window  ///
+    glBegin(GL_POLYGON);
+    glColor3ub(255,255,179);
+    glVertex2f(95,324);
+    glVertex2f(95,294);
+    glVertex2f(111,294);  ///   85+18    275+ 30
+    glVertex2f(111,324);
+    glEnd();
+
+    glLineWidth(2);
+    glBegin(GL_LINES);
+    glColor3f(0.114f, 0.106f, 0.125f);
+    glVertex2f(121, 335);
+    glVertex2f(121, 275);
+    glEnd();
+}
+
+void river()
+{
+///river /////////
+    glBegin(GL_QUADS);
+    glColor3ub(29,162,216);
+    glVertex2f(0,540);
+    glColor3ub(255, 87, 51);
+    glVertex2f(800,540);
+    glColor3ub(255, 87, 51);
+    glVertex2f(800, 0);
+    glColor3ub(29,162,216);
+    glVertex2f(0,0);
+    glColor3ub(29,162,216);
+    glEnd();
+
+    /// river right side border///
+    glBegin(GL_POLYGON);
+    glColor3ub(96,70,15);
+    glVertex2f(0,540);
+    glVertex2f(800,540);
+    glVertex2f(800,518);
+    glVertex2f(645,398);
+    glVertex2f(670,360);
+    glVertex2f(670,345);
+    glVertex2f(605,297);
+    glVertex2f(635,255);
+    glVertex2f(635,240);
+    glVertex2f(600,230);
+    glVertex2f(0,230);
+    glEnd();
+
+/// river side right ///
+    glBegin(GL_POLYGON);
+    glColor3ub(34, 139, 34);
+    glVertex2f(0,540);
+    glVertex2f(800,540);
+    glVertex2f(645,410);
+    glVertex2f(670,360);
+    glVertex2f(605,310);
+    glVertex2f(635,255);
+    glVertex2f(600,240);
+    glVertex2f(0,240);
+    glEnd();
+}
+
+void sequenceOfHills()
+{
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 1
+    glVertex2f(670, 540);
+    glVertex2f(710, 540);
+    glVertex2f(690, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 2
+    glVertex2f(650, 540);
+    glVertex2f(690, 540);
+    glVertex2f(670, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 3
+    glVertex2f(630, 540);
+    glVertex2f(670, 540);
+    glVertex2f(650, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 4
+    glVertex2f(610, 540);
+    glVertex2f(650, 540);
+    glVertex2f(630, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 5
+    glVertex2f(590, 540);
+    glVertex2f(630, 540);
+    glVertex2f(610, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 6
+    glVertex2f(570, 540);
+    glVertex2f(610, 540);
+    glVertex2f(590, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 7
+    glVertex2f(550, 540);
+    glVertex2f(590, 540);
+    glVertex2f(570, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 8
+    glVertex2f(530, 540);
+    glVertex2f(570, 540);
+    glVertex2f(550, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 9
+    glVertex2f(510, 540);
+    glVertex2f(550, 540);
+    glVertex2f(530, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 10
+    glVertex2f(490, 540);
+    glVertex2f(530, 540);
+    glVertex2f(510, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 11
+    glVertex2f(470, 540);
+    glVertex2f(510, 540);
+    glVertex2f(490, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 12
+    glVertex2f(450, 540);
+    glVertex2f(490, 540);
+    glVertex2f(470, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 13
+    glVertex2f(430, 540);
+    glVertex2f(470, 540);
+    glVertex2f(450, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 14
+    glVertex2f(410, 540);
+    glVertex2f(450, 540);
+    glVertex2f(430, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 15
+    glVertex2f(390, 540);
+    glVertex2f(430, 540);
+    glVertex2f(410, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 16
+    glVertex2f(370, 540);
+    glVertex2f(410, 540);
+    glVertex2f(390, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 17
+    glVertex2f(350, 540);
+    glVertex2f(390, 540);
+    glVertex2f(370, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 18
+    glVertex2f(330, 540);
+    glVertex2f(370, 540);
+    glVertex2f(350, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 19
+    glVertex2f(310, 540);
+    glVertex2f(350, 540);
+    glVertex2f(330, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 20
+    glVertex2f(290, 540);
+    glVertex2f(330, 540);
+    glVertex2f(310, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 21
+    glVertex2f(270, 540);
+    glVertex2f(310, 540);
+    glVertex2f(290, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 22
+    glVertex2f(250, 540);
+    glVertex2f(290, 540);
+    glVertex2f(270, 570);
+    glEnd();
+
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 23
+    glVertex2f(230, 540);
+    glVertex2f(270, 540);
+    glVertex2f(250, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 24
+    glVertex2f(210, 540);
+    glVertex2f(250, 540);
+    glVertex2f(230, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 25
+    glVertex2f(190, 540);
+    glVertex2f(230, 540);
+    glVertex2f(210, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 26
+    glVertex2f(170, 540);
+    glVertex2f(210, 540);
+    glVertex2f(190, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 27
+    glVertex2f(150, 540);
+    glVertex2f(190, 540);
+    glVertex2f(170, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 28
+    glVertex2f(130, 540);
+    glVertex2f(170, 540);
+    glVertex2f(150, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 28
+    glVertex2f(130, 540);
+    glVertex2f(170, 540);
+    glVertex2f(150, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 29
+    glVertex2f(110, 540);
+    glVertex2f(150, 540);
+    glVertex2f(130, 570);
+    glEnd();
+
+     glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 30
+    glVertex2f(90, 540);
+    glVertex2f(130, 540);
+    glVertex2f(110, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 31
+    glVertex2f(70, 540);
+    glVertex2f(110, 540);
+    glVertex2f(90, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+     glColor3ub(0, 100, 0);
+
+    // Hill 32
+    glVertex2f(50, 540);
+    glVertex2f(90, 540);
+    glVertex2f(70, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 33
+    glVertex2f(30, 540);
+    glVertex2f(70, 540);
+    glVertex2f(50, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 34
+    glVertex2f(10, 540);
+    glVertex2f(50, 540);
+    glVertex2f(30, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 35
+    glVertex2f(-10, 540);
+    glVertex2f(30, 540);
+    glVertex2f(10, 570);
+    glEnd();
+
+     glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 36
+    glVertex2f(-30, 540);
+    glVertex2f(10, 540);
+    glVertex2f(-10, 570);
+    glEnd();
+
+    glBegin(GL_TRIANGLES);
+    glColor3ub(0, 100, 0);
+
+    // Hill 37
+    glVertex2f(-50, 540);
+    glVertex2f(-10, 540);
+    glVertex2f(-30, 570);
+    glEnd();
+}
+
+
+void boats ()
+{
+    /**** boat 2 ******/
+    glBegin(GL_POLYGON);
+    glColor3ub(255,0,0);
+    glVertex2f(m+0,185);    ///480      ///y + 110
+    glVertex2f(m+15,170);    ///495
+    glVertex2f(m+70,170);    ///550
+    glVertex2f(m+88,185);    ///568
+    glEnd();
+
+     glBegin(GL_TRIANGLES);
+     glColor3ub(0,0,0);
+     glVertex2f(m+17,180);    ///497
+     glVertex2f(m+24,205);    ///504
+     glVertex2f(m+31,180);    ///511
+     glEnd();
+
+   glBegin(GL_POLYGON);
+   glColor3ub(255,255,0);
+   glVertex2f(m+68,180);    ///548
+   glVertex2f(m+61,205);    ///541
+   glVertex2f(m+24,205);    ///504
+   glVertex2f(m+31,180);    ///511
+   glEnd();
+}
+
+void clouds ()
+{
+    glColor3ub(232,241,255);        ///....Megh..........///
+    circle(13,20,400,665);
+    glColor3ub(252,254,255);
+    circle(11,18,400,665);
+
+    glColor3ub(232,241,255);
+    circle(10,20,410,675);
+    glColor3ub(252,254,255);
+    circle(10,20,412,672);
+
+    glColor3ub(232,241,255);
+    circle(13,20,410,655);
+
+    glColor3ub(221,229,247);
+    circle(9,20,420,680);
+    glColor3ub(252,254,255);
+    circle(8,18,420,679);
+
+    glColor3ub(232,241,255);
+    circle(9,20,420,650);
+    glColor3ub(252,254,255);
+    circle(8,18,420,652);
+
+    glColor3ub(221,229,247);
+    circle(9,20,430,685);
+    glColor3ub(252,254,255);
+    circle(8,18,430,683);
+
+    glColor3ub(232,241,255);
+    circle(9,20,425,655);
+    glColor3ub(252,254,255);
+    circle(8,18,435,657);
+
+    glColor3ub(232,241,255);
+    circle(9,20,440,675);
+
+    glColor3ub(221,229,247);
+    circle(8,18,445,665);
+    glColor3ub(252,254,255);
+    circle(8,18,443,663);
+    glColor3ub(252,254,255);
+    circle(18,18,420,664);
+    glColor3ub(252,254,255);
+    circle(18,25,417,665);
+
+    glColor3ub(173,197,224);        ///....Megh.......3.....///
+    circle(9,15,p+20,685);
+    glColor3ub(252,254,255);
+    circle(6,14,p+21,685);
+
+    glColor3ub(232,241,255);
+    circle(7,16,p+30,695);
+    glColor3ub(252,254,255);
+    circle(7,14,p+32,692);
+
+    glColor3ub(252,254,255);
+    circle(12,16,p+28,680);
+
+    glColor3ub(221,229,247);
+    circle(10,15,p+45,690);
+    glColor3ub(252,254,255);
+    circle(9,13,p+43,685);
+    glColor3ub(252,254,255);
+    circle(15,18,p+48,670);
+
+    glColor3ub(173,197,224);
+    circle(6,14,p+30,680);
+    glColor3ub(252,254,255);
+    circle(6,13,p+30,677);
+
+    glColor3ub(173,197,224);
+    circle(6,14,p+38,668);
+    glColor3ub(252,254,255);
+    circle(6,13,p+36,667);
+
+    glColor3ub(252,254,255);
+    circle(11,15,p+29,668);
+
+     ///....Megh.......3.....///
+    glColor3ub(173,197,224);
+    circle(9,15,590,695);
+    glColor3ub(252,254,255);
+    circle(6,14,591,695);
+
+    glColor3ub(232,241,255);
+    circle(7,16,600,705);
+    glColor3ub(252,254,255);
+    circle(7,14,602,702);
+
+    glColor3ub(252,254,255);
+    circle(12,16,598,690);
+
+    glColor3ub(221,229,247);
+    circle(10,15,615,700);
+    glColor3ub(252,254,255);
+    circle(9,13,613,695);
+    glColor3ub(252,254,255);
+    circle(15,18,618,680);
+
+    glColor3ub(173,197,224);
+    circle(6,14,600,690);
+    glColor3ub(252,254,255);
+    circle(6,13,600,687);
+
+    glColor3ub(173,197,224);
+    circle(6,14,608,678);
+    glColor3ub(252,254,255);
+    circle(6,13,606,677);
+
+    glColor3ub(252,254,255);
+    circle(11,15,599,678);
+}
+
+void road ()
+{
+///     total road      ////
+    glBegin(GL_QUADS);
+    glColor3ub(217, 217, 217);
+    glVertex2f(0,0);
+    glVertex2f(800,0);
+    glColor3ub(102, 102, 102);
+    glVertex2f(800, 150);
+    glVertex2f(0,150);
+    glColor3ub(102, 102, 102);
+    glEnd();
+
+    ///      road upper full border      ////
+    glBegin(GL_QUADS);
+    glColor3ub(34, 139, 34);
+    glVertex2f(0,150);
+    glVertex2f(800,150);
+    glVertex2f(800, 115);
+    glVertex2f(0,115);
+    glEnd();
+
+        ///      road lower full border      ////
+    glLineWidth(5);
+    glBegin(GL_LINES);
+    glColor3f(1.0f, 1.0f, 1.0f);
+	    ///     Upper Line
+    glVertex2f(0, 115);
+    glVertex2f(800, 115);
+
+    glEnd();
+
+    glLineWidth(7);
+    glBegin(GL_LINES);
+    glColor3f(1.0f, 1.0f, 1.0f);
+	    ///     lower Line
+    glVertex2f(0, 5);
+    glVertex2f(800, 5);
+    glEnd();
+
+    glLineWidth(7);
+    glBegin(GL_LINES);
+    glColor3f(1.0f, 1.0f, 1.0f);
+	    ///     lower Line
+    glVertex2f(20, 57.5);
+    glVertex2f(50, 57.5);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(1.0f, 1.0f, 1.0f);
+	    ///     lower Line
+    glVertex2f(70, 57.5);
+    glVertex2f(100, 57.5);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(1.0f, 1.0f, 1.0f);
+	    ///     lower Line
+    glVertex2f(120, 57.5);
+    glVertex2f(150, 57.5);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(1.0f, 1.0f, 1.0f);
+	    ///     lower Line
+    glVertex2f(170, 57.5);
+    glVertex2f(200, 57.5);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(1.0f, 1.0f, 1.0f);
+	    ///     lower Line
+    glVertex2f(220, 57.5);
+    glVertex2f(250, 57.5);
+    glEnd();
+
+    ////////////////////////////
+    glBegin(GL_LINES);
+    glColor3f(1.0f, 1.0f, 1.0f);
+	    ///     lower Line
+    glVertex2f(270, 57.5);
+    glVertex2f(300, 57.5);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(1.0f, 1.0f, 1.0f);
+	    ///     lower Line
+    glVertex2f(320, 57.5);
+    glVertex2f(350, 57.5);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(1.0f, 1.0f, 1.0f);
+	    ///     lower Line
+    glVertex2f(370, 57.5);
+    glVertex2f(400, 57.5);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(1.0f, 1.0f, 1.0f);
+	    ///     lower Line
+    glVertex2f(420, 57.5);
+    glVertex2f(450, 57.5);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(1.0f, 1.0f, 1.0f);
+	    ///     lower Line
+    glVertex2f(470, 57.5);
+    glVertex2f(500, 57.5);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(1.0f, 1.0f, 1.0f);
+	    ///     lower Line
+    glVertex2f(520, 57.5);
+    glVertex2f(550, 57.5);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(1.0f, 1.0f, 1.0f);
+	    ///     lower Line
+    glVertex2f(570, 57.5);
+    glVertex2f(600, 57.5);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(1.0f, 1.0f, 1.0f);
+	    ///     lower Line
+    glVertex2f(620, 57.5);
+    glVertex2f(650, 57.5);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(1.0f, 1.0f, 1.0f);
+	    ///     lower Line
+    glVertex2f(670, 57.5);
+    glVertex2f(700, 57.5);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(1.0f, 1.0f, 1.0f);
+	    ///     lower Line
+    glVertex2f(720, 57.5);
+    glVertex2f(750, 57.5);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(1.0f, 1.0f, 1.0f);
+	    ///     lower Line
+    glVertex2f(770, 57.5);
+    glVertex2f(800, 57.5);
+    glEnd();
+}
+
+void streetLight ()
+{
+    glBegin(GL_QUADS);
+    glColor3ub(255, 255, 147);
+    glVertex2f(53,125);
+    glVertex2f(54.5,125);
+    glVertex2f(54.5,210);
+    glVertex2f(53,210);
+    glEnd();
+
+    glColor3ub(102, 102, 102);
+    circle(3,6,53.5,200);
+    glColor3ub(217, 217, 217);
+    circle(2.5,5,53.5,200);
+
+    glBegin(GL_QUADS);
+    glColor3ub(255, 255, 147);
+    glVertex2f(253,125);
+    glVertex2f(254.5,125);
+    glVertex2f(254.5,210);
+    glVertex2f(253,210);
+    glEnd();
+
+    glColor3ub(102, 102, 102);
+    circle(3,6,253.5,200);
+    glColor3ub(217, 217, 217);
+    circle(2.5,5,253.5,200);
+
+    glBegin(GL_QUADS);
+    glColor3ub(255, 255, 147);
+    glVertex2f(453,125);
+    glVertex2f(454.5,125);
+    glVertex2f(454.5,210);
+    glVertex2f(453,210);
+    glEnd();
+
+    glColor3ub(102, 102, 102);
+    circle(3,6,453.5,200);
+    glColor3ub(217, 217, 217);
+    circle(2.5,5,453.5,200);
+
+    glBegin(GL_QUADS);
+    glColor3ub(255, 255, 147);
+    glVertex2f(653,125);
+    glVertex2f(654.5,125);
+    glVertex2f(654.5,210);
+    glVertex2f(653,210);
+    glEnd();
+
+    glColor3ub(102, 102, 102);
+    circle(3,6,653.5,200);
+    glColor3ub(217, 217, 217);
+    circle(2.5,5,653.5,200);
+}
+
+void cars ()
+{
+    glColor3ub(255, 0, 0);
+    glBegin(GL_POLYGON);
+    glVertex2d(10+mm, 100);
+    glVertex2d(90+mm, 100);
+    glVertex2d(85+mm, 130);
+    glVertex2d(10+mm, 130);
+    glEnd();
+
+    glColor3ub(255, 0, 0);
+    glBegin(GL_POLYGON);
+    glVertex2d(20+mm, 130);
+    glVertex2d(75+mm, 130);
+    glVertex2d(65+mm, 160);
+    glVertex2d(30+mm, 160);
+    glEnd();
+
+    // car window
+    glColor3ub(220, 220, 220);
+    glBegin(GL_POLYGON);
+    glVertex2d(25+mm, 130);
+    glVertex2d(45+mm, 130);
+    glVertex2d(45+mm, 150);
+    glVertex2d(30+mm, 150);
+    glEnd();
+
+    // car window
+    glColor3ub(220, 220, 220);
+    glBegin(GL_POLYGON);
+    glVertex2d(50+mm, 130);
+    glVertex2d(70+mm, 130);
+    glVertex2d(65+mm, 150);
+    glVertex2d(50+mm, 150);
+    glEnd();
+
+    // car wheel
+    glColor3ub(0, 0, 0);
+    circle(10, 14, 35+mm, 100);
+    circle(10, 14, 65+mm, 100);
+
+    glColor3ub(245, 245, 245);
+    circle(6, 10, 35+mm, 100);
+    circle(6, 10, 65+mm, 100);
+
+    // car window
+    glColor3ub(220, 220, 220);
+    glBegin(GL_POLYGON);
+    glVertex2d(25+mm, 130);
+    glVertex2d(45+mm, 130);
+    glVertex2d(45+mm, 150);
+    glVertex2d(30+mm, 150);
+    glEnd();
+
+    // car window
+    glColor3ub(220, 220, 220);
+    glBegin(GL_POLYGON);
+    glVertex2d(50+mm, 130);
+    glVertex2d(70+mm, 130);
+    glVertex2d(65+mm, 150);
+    glVertex2d(50+mm, 150);
+    glEnd();
+
+    // car wheel
+    glColor3ub(0, 0, 0);
+    circle(10, 14, 35+mm, 100);
+    circle(10, 14, 65+mm, 100);
+
+    glColor3ub(245, 245, 245);
+    circle(6, 10, 35+mm, 100);
+    circle(6, 10, 65+mm, 100);
+
+    ///       truck       /////
+    ///container///
+    glColor3ub(255, 255, 0);
+    glBegin(GL_POLYGON);
+    glVertex2d(50+nn, 20);
+    glVertex2d(105+nn, 20);
+    glVertex2d(105+nn, 90);
+    glVertex2d(50+nn, 90);
+    glEnd();
+
+    ///    front   ///
+    glColor3ub(220, 20, 60);
+    glBegin(GL_POLYGON);
+    glVertex2d(105+nn, 20);
+    glVertex2d(135+nn, 20);
+    glVertex2d(135+nn, 50);
+    glVertex2d(105+nn, 50);
+    glEnd();
+
+    ///     window side    ///
+    glColor3ub(220, 20, 60);
+    glBegin(GL_POLYGON);
+    glVertex2d(105+nn, 50);
+    glVertex2d(125+nn, 50);
+    glVertex2d(115+nn, 70);
+    glVertex2d(105+nn, 70);
+    glEnd();
+
+    // window
+    glColor3ub(220, 220, 220);
+    glBegin(GL_POLYGON);
+    glVertex2d(105+nn, 50);
+    glVertex2d(120+nn, 50);
+    glVertex2d(115+nn, 65);
+    glVertex2d(105+nn, 65);
+    glEnd();
+
+    // wheels
+    glColor3ub(0, 0, 0);
+    circle(10, 14, 60+nn, 20);
+    circle(10, 14, 110+nn, 20);
+
+    glColor3ub(245, 245, 245);
+    circle(6, 10, 60+nn, 20);
+    circle(6, 10, 110+nn, 20);
+}
+
+void railTrack ()
+{
+    /**....................................... Rail Line ..........................................**/
+    glLineWidth(5);
+    glBegin(GL_LINES);
+    glColor3f(0.114f, 0.106f, 0.125f);
+	    ///     Upper Line
+    glVertex2f(0, 480);
+    glVertex2f(800, 480);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(0.114f, 0.106f, 0.125f);
+	    ///     lower line
+    glVertex2f(0, 518);
+    glVertex2f(800, 518);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(0.114f, 0.106f, 0.125f);
+	    ///     design
+    glVertex2f(0, 480);
+    glVertex2f(40, 518);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(0.114f, 0.106f, 0.125f);
+	    ///     design
+    glVertex2f(40, 480);
+    glVertex2f(80, 518);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(0.114f, 0.106f, 0.125f);
+	    ///     design
+    glVertex2f(80, 480);
+    glVertex2f(120, 518);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(0.114f, 0.106f, 0.125f);
+	    ///     design
+    glVertex2f(120, 480);
+    glVertex2f(160, 518);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(0.114f, 0.106f, 0.125f);
+	    ///     design
+    glVertex2f(160, 480);
+    glVertex2f(200, 518);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(0.114f, 0.106f, 0.125f);
+	    ///     design
+    glVertex2f(200, 480);
+    glVertex2f(240, 518);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(0.114f, 0.106f, 0.125f);
+	    ///     design
+    glVertex2f(240, 480);
+    glVertex2f(280, 518);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(0.114f, 0.106f, 0.125f);
+	    ///     design
+    glVertex2f(280, 480);
+    glVertex2f(320, 518);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(0.114f, 0.106f, 0.125f);
+	    ///     design ////////////////////
+    glVertex2f(320, 480);
+    glVertex2f(360, 518);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(0.114f, 0.106f, 0.125f);
+	    ///     design
+    glVertex2f(360, 480);
+    glVertex2f(400, 518);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(0.114f, 0.106f, 0.125f);
+	    ///     design
+    glVertex2f(400, 480);
+    glVertex2f(440, 518);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(0.114f, 0.106f, 0.125f);
+	    ///     design
+    glVertex2f(440, 480);
+    glVertex2f(480, 518);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(0.114f, 0.106f, 0.125f);
+	    ///     design
+    glVertex2f(480, 480);
+    glVertex2f(520, 518);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(0.114f, 0.106f, 0.125f);
+	    ///     design
+    glVertex2f(520, 480);
+    glVertex2f(560, 518);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(0.114f, 0.106f, 0.125f);
+	    ///     design
+    glVertex2f(560, 480);
+    glVertex2f(600, 518);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(0.114f, 0.106f, 0.125f);
+	    ///     design/////////////////////
+    glVertex2f(600, 480);
+    glVertex2f(640, 518);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(0.114f, 0.106f, 0.125f);
+	    ///     design
+    glVertex2f(640, 480);
+    glVertex2f(680, 518);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(0.114f, 0.106f, 0.125f);
+	    ///     design
+    glVertex2f(680, 480);
+    glVertex2f(720, 518);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(0.114f, 0.106f, 0.125f);
+	    ///     design
+    glVertex2f(720, 480);
+    glVertex2f(760, 518);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(0.114f, 0.106f, 0.125f);
+	    ///     design
+    glVertex2f(760, 480);
+    glVertex2f(800, 518);
+    glEnd();
+
+/*
+    glColor3f(0.537, 0.569, 0.592);
+    glVertex2f(-1.0f, 0.11f);
+    glColor3f(0.553, 0.584, 0.635);
+    glVertex2f(-1.0f, 0.17f);
+    glColor3f(0.235, 0.365, 0.459);
+    glVertex2f(1.0f, 0.17f);
+    glColor3f(0.486, 0.388, 0.267);
+    glVertex2f(1.0f, 0.11f);
+    glEnd();
+    */
+}
+
+void trainWheel ()
+{
+    glColor3ub(220, 220, 220);
+    circle(4,7,rr+15.5,480);
+    glColor3ub(255,255,179);
+    circle(3.5,6,rr+15.5,480);
+
+    glColor3ub(220, 220, 220); /////////
+    circle(4,7,rr+33.5,480);
+    glColor3ub(255,255,179);
+    circle(3.5,6,rr+33.5,480);
+
+    glColor3ub(220, 220, 220);
+    circle(4,7,rr+50.5,480);
+    glColor3ub(255,255,179);
+    circle(3.5,6,rr+50.5,480);
+
+    glColor3ub(220, 220, 220);
+    circle(4,7,rr+68.5,480);
+    glColor3ub(255,255,179);
+    circle(3.5,6,rr+68.5,480);
+
+    glColor3ub(220, 220, 220);   /////////
+    circle(4,7,rr+85.5,480);
+    glColor3ub(255,255,179);
+    circle(3.5,6,rr+85.5,480);
+
+    glColor3ub(220, 220, 220);
+    circle(4,7,rr+103.5,480);
+    glColor3ub(255,255,179);
+    circle(3.5,6,rr+103.5,480);
+
+    glColor3ub(220, 220, 220);     /////////
+    circle(4,7,rr+120.5,480);
+    glColor3ub(255,255,179);
+    circle(3.5,6,rr+120.5,480);
+
+    glColor3ub(220, 220, 220);
+    circle(4,7,rr+138.5,480);
+    glColor3ub(255,255,179);
+    circle(3.5,6,rr+138.5,480);
+
+    glColor3ub(220, 220, 220);
+    circle(4,7,rr+160.5,480);
+    glColor3ub(255,255,179);
+    circle(3.5,6,rr+160.5,480);
+
+    glColor3ub(220, 220, 220);
+    circle(4,7,rr+177.5,480);
+    glColor3ub(255,255,179);
+    circle(3.5,6,rr+177.5,480);
+
+    glColor3ub(220, 220, 220);
+    circle(4,7,rr+194.5,480);
+    glColor3ub(255,255,179);
+    circle(3.5,6,rr+194.5,480);
+}
+
+void train ()
+{
+    trainWheel();
+///   first box //////////////
+    glColor3ub(255, 0, 7);
+    glBegin(GL_POLYGON);
+    glVertex2f(rr+20,540);   /////////////////////////////////////////////////////////////////////////
+    glVertex2f(rr+10,520);  ////////////////////////////////////////////////////
+    glVertex2f(rr+40,520);
+    glVertex2f(rr+50,540);
+    glEnd();
+
+   // glVertex2f(400,400);
+    glColor3ub(255, 70, 97);
+    glBegin(GL_POLYGON);
+    glVertex2f(rr+10,520);
+    glVertex2f(rr+10,480); /////
+    glVertex2f(rr+40,480);   ////
+    glVertex2f(rr+40,520);
+    glEnd();
+
+    glColor3ub(155, 170, 197);
+    glBegin(GL_POLYGON);
+    glVertex2f(rr+50,540);
+    glVertex2f(rr+40,520);
+    glVertex2f(rr+40,480);   ////
+    glVertex2f(rr+50,500);  ////
+    glEnd();
+
+    // window
+    glColor3ub(220, 220, 220);
+    glBegin(GL_POLYGON);
+    glVertex2d(rr+20, 490);
+    glVertex2d(rr+30, 490);
+    glVertex2d(rr+30, 510);
+    glVertex2d(rr+20, 510);
+    glEnd();
+
+///   2nd box //////////////
+    glColor3ub(255, 0, 7);
+    glBegin(GL_POLYGON);
+    glVertex2f(rr+55,540);   /////////////////////////////////////////////////////////////////////////
+    glVertex2f(rr+45,520);  ////////////////////////////////////////////////////
+    glVertex2f(rr+75,520);
+    glVertex2f(rr+85,540);
+    glEnd();
+
+   // glVertex2f(400,400);
+    glColor3ub(255, 70, 97);
+    glBegin(GL_POLYGON);
+    glVertex2f(rr+45,520);
+    glVertex2f(rr+45,480); /////35
+    glVertex2f(rr+75,480);   ////
+    glVertex2f(rr+75,520);
+    glEnd();
+
+    glColor3ub(155, 170, 197);
+    glBegin(GL_POLYGON);
+    glVertex2f(rr+85,540);
+    glVertex2f(rr+75,520);
+    glVertex2f(rr+75,480);   ////
+    glVertex2f(rr+85,500);  ////
+    glEnd();
+
+    // window
+    glColor3ub(220, 220, 220);
+    glBegin(GL_POLYGON);
+    glVertex2d(rr+55, 490);
+    glVertex2d(rr+65, 490);
+    glVertex2d(rr+65, 510);
+    glVertex2d(rr+55, 510);
+    glEnd();
+
+///   3rd box //////////////
+
+    glColor3ub(255, 0, 7);
+    glBegin(GL_POLYGON);
+    glVertex2f(rr+90,540);   /////////////////////////////////////////////////////////////////////////
+    glVertex2f(rr+80,520);  ////////////////////////////////////////////////////
+    glVertex2f(rr+110,520);
+    glVertex2f(rr+120,540);
+    glEnd();
+
+   // glVertex2f(400,400);
+    glColor3ub(255, 70, 97);
+    glBegin(GL_POLYGON);
+    glVertex2f(rr+80,520);
+    glVertex2f(rr+80,480); /////35
+    glVertex2f(rr+110,480);   ////
+    glVertex2f(rr+110,520);
+    glEnd();
+
+    glColor3ub(155, 170, 197);
+    glBegin(GL_POLYGON);
+    glVertex2f(rr+120,540);
+    glVertex2f(rr+110,520);
+    glVertex2f(rr+110,480);   ////
+    glVertex2f(rr+120,500);  ////
+    glEnd();
+
+    // window
+    glColor3ub(220, 220, 220);
+    glBegin(GL_POLYGON);
+    glVertex2d(rr+90, 490);
+    glVertex2d(rr+100, 490);
+    glVertex2d(rr+100, 510);
+    glVertex2d(rr+90, 510);
+    glEnd();
+
+///   4th box //////////////
+
+    glColor3ub(255, 0, 7);
+    glBegin(GL_POLYGON);
+    glVertex2f(rr+125,540);   /////////////////////////////////////////////////////////////////////////
+    glVertex2f(rr+115,520);  ////////////////////////////////////////////////////
+    glVertex2f(rr+145,520);
+    glVertex2f(rr+155,540);
+    glEnd();
+
+   // glVertex2f(400,400);
+
+    glColor3ub(255, 70, 97);
+    glBegin(GL_POLYGON);
+    glVertex2f(rr+115,520);
+    glVertex2f(rr+115,480); /////35
+    glVertex2f(rr+145,480);   ////
+    glVertex2f(rr+145,520);
+    glEnd();
+
+    glColor3ub(155, 170, 197);
+    glBegin(GL_POLYGON);
+    glVertex2f(rr+155,540);
+    glVertex2f(rr+145,520);
+    glVertex2f(rr+145,480);   ////
+    glVertex2f(rr+155,500);  ////
+    glEnd();
+
+    // window
+    glColor3ub(220, 220, 220);
+    glBegin(GL_POLYGON);
+    glVertex2d(rr+125, 490);
+    glVertex2d(rr+135, 490);
+    glVertex2d(rr+135, 510);
+    glVertex2d(rr+125, 510);
+    glEnd();
+
+///   5th box //////////////
+    glColor3ub(220, 20, 60);
+    glBegin(GL_POLYGON);
+    glVertex2f(rr+160,540);   /////////////////////////////////////////////////////////////////////////
+    glVertex2f(rr+150,520);  ////////////////////////////////////////////////////
+    glVertex2f(rr+180,520);
+    glVertex2f(rr+190,540);
+    glEnd();
+
+    glColor3ub(220, 20, 60);
+    glBegin(GL_POLYGON);
+    glVertex2f(rr+150,520);
+    glVertex2f(rr+150,480); /////35
+    glVertex2f(rr+180,480);   ////
+    glVertex2f(rr+180,520);
+    glEnd();
+
+    glColor3ub(220, 20, 60);
+    glBegin(GL_POLYGON);
+    glVertex2f(rr+190,540);
+    glVertex2f(rr+180,520);
+    glVertex2f(rr+180,480);   ////
+    glVertex2f(rr+190,500);  ////
+    glEnd();
+
+    glLineWidth(5);
+    glBegin(GL_LINES);
+    glColor3f(0.0f, 0.0f, 0.0f);
+
+	    ///     Upper Line
+    glVertex2f(rr+150, 500);
+    glVertex2f(rr+155, 500);
+
+    ///    front   ///
+    glColor3ub(220, 20, 60);
+    glBegin(GL_POLYGON);
+    glVertex2d(rr+180, 480);
+    glVertex2d(rr+210, 480);
+    glVertex2d(rr+210, 520);
+    glVertex2d(rr+180, 520);
+    glEnd();
+
+    ///     window side    ///
+    glColor3ub(220, 20, 60);
+    glBegin(GL_POLYGON);
+    glVertex2d(rr+180, 505);
+    glVertex2d(rr+200, 505);
+    glVertex2d(rr+190, 540);
+    glVertex2d(rr+180, 540);
+    glEnd();
+
+    // window
+    glColor3ub(220, 220, 220);
+    glBegin(GL_POLYGON);
+    glVertex2d(rr+180, 505);
+    glVertex2d(rr+195, 505);
+    glVertex2d(rr+190, 525);
+    glVertex2d(rr+180, 525);
+    glEnd();
+}
+
+void display ()
+{
+    glClear(GL_COLOR_BUFFER_BIT);
+    glBegin(GL_QUADS);
+    glColor3ub(255, 255, 147);
+    glVertex2f(0,100);
+    glVertex2f(800,100);
+    glColor3ub(250, 95, 85);
+    glVertex2f(800,800);
+    glVertex2f(0,800);
+    glEnd();
+
+    river();
+
+    sequenceOfHills();
+    boats();
+    road();
+    streetLight();
+    cars();
+    railTrack();
+    train();
+    houseTree();
+    house();
+
+    glColor3ub(253, 183, 77);    ///S U N///
+    circle(18,36,400,705);
+
+    clouds();
+
+    glutPostRedisplay();
+    glutSwapBuffers();
+    glFlush();
+}
+
+int main (int argc, char** argv)
+{
+    glutInit(&argc, argv);
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+    glutInitWindowSize(1450, 750);
+    glutInitWindowPosition(50, 10);
+    glutCreateWindow("Village Life");
+    myInit();
+
+    glutDisplayFunc(display);
+
+    glutMainLoop();
+}
